@@ -4,7 +4,7 @@ import { GlyphMark } from "@/components/ui/glyph-mark";
 
 // Shared with the detached native layout stand-in; no selection or grading policy.
 export const QC_OPTION_LIST = "flex flex-col gap-2 pb-2";
-export const QC_OPTION_ROW = "flex items-center gap-3 rounded-lg border px-3 py-2 text-left text-sm outline-none transition-colors";
+export const QC_OPTION_ROW = "flex items-center gap-3 rounded-lg border px-3 py-2 text-left text-sm outline-none transition-colors pointer-coarse:min-h-11";
 export const QC_OPTION_MARK = "flex size-4 shrink-0 items-center justify-center border";
 export const QC_OPTION_LETTER = "text-[0.625rem] font-medium leading-none";
 // Native dock's number hint, also used by the detached layout probe.

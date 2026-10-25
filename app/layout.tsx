@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Source_Sans_3 } from "next/font/google";
 import { connection } from "next/server";
 import "katex/dist/katex.min.css";
@@ -7,6 +7,7 @@ import { AppShell, SidebarProvider } from "@/components/sidebar";
 import { ActivityProvider } from "@/components/activity-dock";
 import { ServerEventsProvider } from "@/components/server-events";
 import { AppearanceProvider } from "@/components/settings/appearance";
+import { PwaRegister } from "@/components/pwa-register";
 import UpdateBanner from "@/components/update-banner";
 import { PluginsProvider } from "@/components/plugins";
 import { readThemeBoot } from "@/src/server";
@@ -19,6 +20,22 @@ const prose = Source_Sans_3({ subsets: ["latin"], variable: "--font-sans3" });
 export const metadata: Metadata = {
 	title: "Learning Harness",
 	description: "A teacher agent with a memory — sessions, quizzes, and a knowledge graph of what you know.",
+};
+
+/*
+ * Installed-app viewport (owner, mobile round 2026-10-26). viewportFit=cover
+ * lets the app paint edge-to-edge behind the status/gesture bars; the app
+ * frame spends those insets explicitly (sidebar + page roots). resizes-content
+ * makes the on-screen keyboard shrink the layout viewport, so the composer
+ * rises with it instead of hiding underneath. themeColor matches the app
+ * background in the task switcher and in Chrome's UI.
+ */
+export const viewport: Viewport = {
+	width: "device-width",
+	initialScale: 1,
+	viewportFit: "cover",
+	interactiveWidget: "resizes-content",
+	themeColor: "#141414",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -49,6 +66,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 					</AppearanceProvider>
 				</PluginsProvider>
 			</ServerEventsProvider>
+			{/* Installs the pass-through service worker in production builds
+			    (public/sw.js); renders nothing. */}
+			<PwaRegister />
 			{/* Auto-update banner (Wave C): fixed card, Electron-only pushes. */}
 			<UpdateBanner />
 		</body>
