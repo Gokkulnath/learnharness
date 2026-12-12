@@ -7,6 +7,16 @@ const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), 
 const nextConfig: NextConfig = {
 	// Public build metadata only; no new runtime Electron version API.
 	env: { LH_VERSION: pkg.version, LH_HOMEPAGE: pkg.homepage },
+	// Browser-only LAN access: `next dev` blocks dev-only resources (the HMR
+	// websocket, dev assets) from any hostname other than the one the server
+	// started with, which leaves a page loaded over a LAN IP unhydrated and
+	// frozen. Browser mode on the LAN is a documented deployment, so the
+	// operator names its origins through the environment rather than this
+	// file hardcoding one machine's address. Hostnames only: no scheme, no port.
+	allowedDevOrigins: (process.env.LH_DEV_ORIGINS ?? "")
+		.split(",")
+		.map((origin) => origin.trim())
+		.filter(Boolean),
 	// Leave multipart headroom above the 25 MiB file allowance. This is a
 	// proxy buffer, not a rejection gate: the import route also bounds reads,
 	// validates actual file bytes and handles incomplete multipart bodies.
